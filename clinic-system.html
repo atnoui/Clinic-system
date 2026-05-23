@@ -1,0 +1,1169 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ClinicSys DZ — نظام إدارة العيادات الجزائرية</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700;900&family=Tajawal:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --green:    #1a7a4a;
+    --green2:   #22a05e;
+    --green3:   #d4edda;
+    --teal:     #0d6e6e;
+    --gold:     #c8972b;
+    --gold2:    #f5d87a;
+    --dark:     #0b1a12;
+    --dark2:    #122b1e;
+    --dark3:    #1c3d2a;
+    --light:    #f4fbf7;
+    --light2:   #e8f5ed;
+    --white:    #ffffff;
+    --text:     #1a2e22;
+    --muted:    #5a7a65;
+    --border:   #c3dccb;
+    --red:      #e03030;
+    --font:     'Cairo', 'Tajawal', sans-serif;
+    --radius:   14px;
+    --shadow:   0 4px 32px rgba(10,60,30,0.10);
+    --shadow2:  0 2px 12px rgba(10,60,30,0.07);
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: var(--font);
+    background: var(--light);
+    color: var(--text);
+    direction: rtl;
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+
+  /* ─── LANGUAGE SWITCHER ─── */
+  .lang-bar {
+    background: var(--dark);
+    color: #aac8b2;
+    font-size: 13px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 6px 40px;
+  }
+  .lang-bar a {
+    color: var(--gold2);
+    text-decoration: none;
+    margin-inline-start: 16px;
+    font-weight: 600;
+    transition: color .2s;
+  }
+  .lang-bar a:hover { color: var(--white); }
+  .lang-toggle { display: flex; gap: 8px; }
+  .lang-toggle button {
+    background: none;
+    border: 1px solid #3a5a45;
+    color: #aac8b2;
+    padding: 3px 12px;
+    border-radius: 20px;
+    font-family: var(--font);
+    font-size: 12px;
+    cursor: pointer;
+    transition: all .2s;
+  }
+  .lang-toggle button.active,
+  .lang-toggle button:hover {
+    background: var(--green2);
+    border-color: var(--green2);
+    color: #fff;
+  }
+
+  /* ─── NAVBAR ─── */
+  nav {
+    background: var(--white);
+    border-bottom: 1px solid var(--border);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: var(--shadow2);
+  }
+  .nav-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 32px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 68px;
+  }
+  .logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: 900;
+    font-size: 22px;
+    color: var(--green);
+    text-decoration: none;
+  }
+  .logo-icon {
+    width: 38px; height: 38px;
+    background: linear-gradient(135deg, var(--green), var(--teal));
+    border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    color: white; font-size: 20px;
+  }
+  .logo span.dz { color: var(--gold); }
+  .nav-links { display: flex; gap: 28px; list-style: none; }
+  .nav-links a {
+    color: var(--muted);
+    text-decoration: none;
+    font-size: 15px;
+    font-weight: 500;
+    transition: color .2s;
+  }
+  .nav-links a:hover { color: var(--green); }
+  .nav-cta {
+    background: var(--green);
+    color: white;
+    padding: 9px 22px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 14px;
+    transition: background .2s, transform .15s;
+  }
+  .nav-cta:hover { background: var(--green2); transform: translateY(-1px); }
+
+  /* ─── HERO ─── */
+  .hero {
+    background: linear-gradient(160deg, var(--dark) 0%, var(--dark2) 50%, var(--dark3) 100%);
+    position: relative;
+    overflow: hidden;
+    padding: 90px 32px 80px;
+    text-align: center;
+  }
+  .hero::before {
+    content: '';
+    position: absolute; inset: 0;
+    background:
+      radial-gradient(ellipse 60% 50% at 20% 50%, rgba(26,122,74,0.18) 0%, transparent 70%),
+      radial-gradient(ellipse 50% 60% at 80% 30%, rgba(13,110,110,0.15) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .hero-badge {
+    display: inline-block;
+    background: rgba(200,151,43,0.15);
+    border: 1px solid rgba(200,151,43,0.4);
+    color: var(--gold2);
+    font-size: 13px;
+    font-weight: 600;
+    padding: 5px 18px;
+    border-radius: 20px;
+    margin-bottom: 24px;
+    letter-spacing: 0.5px;
+  }
+  .hero h1 {
+    font-size: clamp(32px, 5vw, 58px);
+    font-weight: 900;
+    color: var(--white);
+    line-height: 1.25;
+    max-width: 820px;
+    margin: 0 auto 20px;
+  }
+  .hero h1 .accent { color: var(--gold2); }
+  .hero p.sub {
+    font-size: 18px;
+    color: #a0c8b0;
+    max-width: 620px;
+    margin: 0 auto 36px;
+    font-weight: 300;
+  }
+  .hero-btns { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
+  .btn-primary {
+    background: var(--green2);
+    color: white;
+    padding: 14px 32px;
+    border-radius: var(--radius);
+    font-weight: 700;
+    font-size: 16px;
+    text-decoration: none;
+    transition: all .2s;
+    box-shadow: 0 4px 20px rgba(34,160,94,0.35);
+  }
+  .btn-primary:hover { background: var(--green); transform: translateY(-2px); }
+  .btn-outline {
+    background: transparent;
+    color: #a0c8b0;
+    border: 1px solid #3a5a45;
+    padding: 14px 32px;
+    border-radius: var(--radius);
+    font-weight: 600;
+    font-size: 16px;
+    text-decoration: none;
+    transition: all .2s;
+  }
+  .btn-outline:hover { border-color: var(--green2); color: var(--green2); }
+  .hero-stats {
+    display: flex;
+    justify-content: center;
+    gap: 48px;
+    margin-top: 56px;
+    padding-top: 40px;
+    border-top: 1px solid rgba(255,255,255,0.08);
+    flex-wrap: wrap;
+  }
+  .stat { text-align: center; }
+  .stat-num { font-size: 32px; font-weight: 900; color: var(--gold2); }
+  .stat-label { font-size: 13px; color: #6a9a7a; margin-top: 2px; }
+
+  /* ─── SECTION COMMONS ─── */
+  section { padding: 80px 32px; }
+  .section-inner { max-width: 1160px; margin: 0 auto; }
+  .section-tag {
+    display: inline-block;
+    background: var(--light2);
+    color: var(--green);
+    font-size: 12px;
+    font-weight: 700;
+    padding: 4px 14px;
+    border-radius: 20px;
+    border: 1px solid var(--border);
+    margin-bottom: 12px;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+  }
+  .section-title {
+    font-size: clamp(24px, 3.5vw, 38px);
+    font-weight: 900;
+    color: var(--dark);
+    margin-bottom: 10px;
+    line-height: 1.3;
+  }
+  .section-sub {
+    color: var(--muted);
+    font-size: 16px;
+    max-width: 600px;
+    font-weight: 400;
+  }
+  .section-header { margin-bottom: 48px; }
+
+  /* ─── HOW IT WORKS ─── */
+  #how { background: var(--white); }
+  .steps-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 24px;
+  }
+  .step-card {
+    background: var(--light);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 28px 24px;
+    position: relative;
+    transition: box-shadow .2s, transform .2s;
+  }
+  .step-card:hover { box-shadow: var(--shadow); transform: translateY(-3px); }
+  .step-num {
+    width: 40px; height: 40px;
+    background: var(--green);
+    color: white;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-weight: 900; font-size: 17px;
+    margin-bottom: 16px;
+  }
+  .step-card h3 { font-size: 16px; font-weight: 700; margin-bottom: 8px; color: var(--dark); }
+  .step-card p { font-size: 14px; color: var(--muted); line-height: 1.6; }
+
+  /* ─── MODULES ─── */
+  #modules { background: var(--light); }
+  .modules-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 20px;
+  }
+  .module-card {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    transition: all .2s;
+  }
+  .module-card:hover { box-shadow: var(--shadow); transform: translateY(-2px); border-color: var(--green2); }
+  .module-icon {
+    width: 46px; height: 46px;
+    background: var(--light2);
+    border-radius: 12px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 22px;
+  }
+  .module-card h3 { font-size: 15px; font-weight: 700; color: var(--dark); }
+  .module-card p { font-size: 13px; color: var(--muted); line-height: 1.6; }
+  .module-badge {
+    align-self: flex-start;
+    font-size: 11px;
+    font-weight: 600;
+    padding: 3px 10px;
+    border-radius: 20px;
+    background: var(--green3);
+    color: var(--green);
+  }
+
+  /* ─── FEATURES HIGHLIGHT ─── */
+  #features { background: var(--dark); color: white; }
+  .features-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+    align-items: center;
+  }
+  @media(max-width:768px){ .features-grid { grid-template-columns: 1fr; } }
+  .features-left h2 { font-size: 34px; font-weight: 900; color: white; margin-bottom: 20px; line-height: 1.3; }
+  .features-left p { color: #8ab09a; font-size: 16px; margin-bottom: 28px; }
+  .feature-list { list-style: none; display: flex; flex-direction: column; gap: 14px; }
+  .feature-list li {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    font-size: 15px;
+    color: #c0dcc8;
+  }
+  .feat-check {
+    width: 22px; height: 22px; min-width: 22px;
+    background: rgba(34,160,94,0.2);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    color: var(--green2);
+    font-size: 13px;
+    margin-top: 2px;
+  }
+  .features-right {
+    background: var(--dark2);
+    border: 1px solid #2a4a35;
+    border-radius: 20px;
+    padding: 32px;
+  }
+  .features-right h3 { color: var(--gold2); font-size: 16px; font-weight: 700; margin-bottom: 20px; }
+  .role-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 0;
+    border-bottom: 1px solid #1e3828;
+    font-size: 14px;
+  }
+  .role-row:last-child { border: none; }
+  .role-name { color: #c0dcc8; font-weight: 600; display: flex; align-items: center; gap: 8px; }
+  .role-perms { display: flex; gap: 6px; }
+  .perm { font-size: 11px; padding: 2px 8px; border-radius: 10px; font-weight: 600; }
+  .perm.g { background: rgba(34,160,94,0.2); color: #6ee2a0; }
+  .perm.r { background: rgba(224,48,48,0.15); color: #f08080; }
+
+  /* ─── FORM SECTION ─── */
+  #register { background: var(--light2); }
+  .form-wrapper {
+    max-width: 780px;
+    margin: 0 auto;
+    background: var(--white);
+    border-radius: 20px;
+    box-shadow: var(--shadow);
+    overflow: hidden;
+  }
+  .form-header {
+    background: linear-gradient(135deg, var(--dark), var(--dark3));
+    padding: 36px 40px;
+    text-align: center;
+  }
+  .form-header h2 { color: white; font-size: 26px; font-weight: 900; margin-bottom: 6px; }
+  .form-header p { color: #8ab09a; font-size: 15px; }
+  .form-body { padding: 40px; }
+  .form-section-title {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--green);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin: 28px 0 16px;
+    padding-bottom: 8px;
+    border-bottom: 2px solid var(--light2);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .form-section-title:first-child { margin-top: 0; }
+  .form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+  }
+  @media(max-width:580px){ .form-grid { grid-template-columns: 1fr; } }
+  .form-group { display: flex; flex-direction: column; gap: 6px; }
+  .form-group.full { grid-column: 1 / -1; }
+  label {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text);
+  }
+  label .req { color: var(--red); margin-inline-start: 2px; }
+  input[type="text"],
+  input[type="email"],
+  input[type="tel"],
+  input[type="number"],
+  select,
+  textarea {
+    width: 100%;
+    padding: 11px 14px;
+    border: 1.5px solid var(--border);
+    border-radius: 10px;
+    font-family: var(--font);
+    font-size: 14px;
+    color: var(--text);
+    background: var(--light);
+    transition: border-color .2s, box-shadow .2s;
+    outline: none;
+    appearance: none;
+  }
+  input:focus, select:focus, textarea:focus {
+    border-color: var(--green2);
+    box-shadow: 0 0 0 3px rgba(34,160,94,0.12);
+    background: var(--white);
+  }
+  textarea { resize: vertical; min-height: 90px; }
+  select { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='%235a7a65' viewBox='0 0 16 16'%3E%3Cpath d='M7.247 11.14 2.451 5.658C1.885 5.013 2.345 4 3.204 4h9.592a1 1 0 0 1 .753 1.659l-4.796 5.48a1 1 0 0 1-1.506 0z'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: left 14px center; padding-left: 38px; cursor: pointer; }
+  .modules-select {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-top: 4px;
+  }
+  @media(max-width:480px){ .modules-select { grid-template-columns: 1fr; } }
+  .module-check {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 14px;
+    border: 1.5px solid var(--border);
+    border-radius: 10px;
+    cursor: pointer;
+    transition: all .2s;
+    font-size: 14px;
+    color: var(--text);
+    background: var(--light);
+    font-family: var(--font);
+  }
+  .module-check input[type="checkbox"] { accent-color: var(--green); width: 16px; height: 16px; cursor: pointer; }
+  .module-check:has(input:checked) {
+    border-color: var(--green2);
+    background: rgba(34,160,94,0.06);
+    color: var(--green);
+    font-weight: 600;
+  }
+  .map-note { font-size: 12px; color: var(--muted); margin-top: 6px; }
+  .submit-btn {
+    width: 100%;
+    background: var(--green);
+    color: white;
+    border: none;
+    padding: 15px;
+    border-radius: var(--radius);
+    font-family: var(--font);
+    font-size: 17px;
+    font-weight: 700;
+    cursor: pointer;
+    margin-top: 28px;
+    transition: background .2s, transform .15s, box-shadow .2s;
+    box-shadow: 0 4px 18px rgba(26,122,74,0.3);
+  }
+  .submit-btn:hover { background: var(--green2); transform: translateY(-2px); box-shadow: 0 6px 24px rgba(26,122,74,0.4); }
+  .submit-btn:active { transform: scale(0.99); }
+  .form-note {
+    text-align: center;
+    font-size: 12px;
+    color: var(--muted);
+    margin-top: 16px;
+  }
+
+  /* ─── SUCCESS MESSAGE ─── */
+  #success-msg {
+    display: none;
+    background: var(--white);
+    border-radius: 20px;
+    box-shadow: var(--shadow);
+    padding: 60px 40px;
+    text-align: center;
+    max-width: 580px;
+    margin: 0 auto;
+  }
+  .success-icon { font-size: 60px; margin-bottom: 20px; }
+  #success-msg h2 { font-size: 28px; font-weight: 900; color: var(--green); margin-bottom: 12px; }
+  #success-msg p { color: var(--muted); font-size: 16px; line-height: 1.7; }
+  #success-msg .back-btn {
+    display: inline-block;
+    margin-top: 24px;
+    background: var(--green);
+    color: white;
+    padding: 12px 28px;
+    border-radius: var(--radius);
+    font-weight: 700;
+    text-decoration: none;
+    font-size: 15px;
+  }
+
+  /* ─── CONTACT ─── */
+  #contact { background: var(--dark); }
+  .contact-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 48px;
+    align-items: start;
+  }
+  @media(max-width:768px){ .contact-grid { grid-template-columns: 1fr; gap: 32px; } }
+  .contact-info h2 { color: white; font-size: 28px; font-weight: 900; margin-bottom: 16px; }
+  .contact-info p { color: #8ab09a; font-size: 15px; line-height: 1.8; margin-bottom: 28px; }
+  .contact-items { display: flex; flex-direction: column; gap: 16px; }
+  .contact-item {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    color: #c0dcc8;
+    font-size: 15px;
+  }
+  .c-icon {
+    width: 42px; height: 42px; min-width: 42px;
+    background: rgba(34,160,94,0.15);
+    border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 20px;
+  }
+  .contact-item a { color: var(--gold2); text-decoration: none; }
+  .contact-item a:hover { text-decoration: underline; }
+  .contact-map {
+    border-radius: 16px;
+    overflow: hidden;
+    border: 1px solid #2a4a35;
+    height: 280px;
+  }
+  .contact-map iframe { width: 100%; height: 100%; border: none; }
+
+  /* ─── FOOTER ─── */
+  footer {
+    background: #071210;
+    color: #5a7a65;
+    text-align: center;
+    padding: 28px 32px;
+    font-size: 14px;
+    border-top: 1px solid #1a2e22;
+  }
+  footer .footer-logo { color: var(--green2); font-weight: 900; font-size: 18px; margin-bottom: 6px; }
+  footer .footer-logo span { color: var(--gold); }
+
+  /* ─── FRENCH CONTENT ─── */
+  .fr { display: none; }
+  .ar { display: block; }
+  body.lang-fr { direction: ltr; }
+  body.lang-fr .fr { display: block; }
+  body.lang-fr .ar { display: none; }
+  body.lang-fr select {
+    background-position: right 14px center;
+    padding-right: 38px;
+    padding-left: 14px;
+  }
+  body.lang-fr .nav-links { direction: ltr; }
+
+  /* ─── RESPONSIVE ─── */
+  @media(max-width:900px){
+    .nav-links { display: none; }
+    .lang-bar { padding: 6px 16px; }
+    section { padding: 56px 20px; }
+    .form-body { padding: 24px 20px; }
+    .form-header { padding: 28px 20px; }
+  }
+  @media(max-width:600px){
+    .hero-stats { gap: 28px; }
+    .contact-item { font-size: 14px; }
+  }
+
+  /* ─── ANIMATIONS ─── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  .hero h1, .hero p.sub, .hero-btns, .hero-stats {
+    animation: fadeUp .7s ease both;
+  }
+  .hero p.sub { animation-delay: .1s; }
+  .hero-btns  { animation-delay: .2s; }
+  .hero-stats { animation-delay: .35s; }
+</style>
+</head>
+<body>
+
+<div class="lang-bar">
+  <span class="ar">🇩🇿 نظام إدارة العيادات — الجزائر</span>
+  <span class="fr">🇩🇿 Système de gestion des cliniques — Algérie</span>
+  <div style="display:flex;align-items:center;gap:16px;">
+    <div class="lang-toggle">
+      <button id="btn-ar" class="active" onclick="setLang('ar')">عربي</button>
+      <button id="btn-fr" onclick="setLang('fr')">Français</button>
+    </div>
+    <a href="mailto:at.noui@esi-sba.dz" class="ar">at.noui@esi-sba.dz</a>
+    <a href="mailto:at.noui@esi-sba.dz" class="fr">at.noui@esi-sba.dz</a>
+  </div>
+</div>
+
+<nav>
+  <div class="nav-inner">
+    <a href="#" class="logo">
+      <div class="logo-icon">🏥</div>
+      ClinicSys <span class="dz">DZ</span>
+    </a>
+    <ul class="nav-links">
+      <li><a href="#how" class="ar">كيف يعمل</a><a href="#how" class="fr">Comment ça marche</a></li>
+      <li><a href="#modules" class="ar">الوحدات</a><a href="#modules" class="fr">Modules</a></li>
+      <li><a href="#features" class="ar">المميزات</a><a href="#features" class="fr">Fonctionnalités</a></li>
+      <li><a href="#contact" class="ar">تواصل معنا</a><a href="#contact" class="fr">Contact</a></li>
+    </ul>
+    <a href="#register" class="nav-cta ar">سجّل عيادتك الآن</a>
+    <a href="#register" class="nav-cta fr">Inscrivez votre clinique</a>
+  </div>
+</nav>
+
+<section class="hero">
+  <div class="hero-badge ar">🇩🇿 مخصص للعيادات الجزائرية</div>
+  <div class="hero-badge fr">🇩🇿 Dédié aux cliniques algériennes</div>
+  <h1 class="ar">نظام إدارة متكامل<br>لعيادتك في <span class="accent">الجزائر</span></h1>
+  <h1 class="fr">Un système de gestion complet<br>pour votre clinique en <span class="accent">Algérie</span></h1>
+  <p class="sub ar">من تسجيل المرضى إلى الفوترة والملفات الطبية — كل شيء في مكان واحد، مُعدّ خصيصاً لعيادتك</p>
+  <p class="sub fr">De l'inscription des patients à la facturation et aux dossiers médicaux — tout en un seul endroit, configuré spécialement pour votre clinique</p>
+  <div class="hero-btns">
+    <a href="#register" class="btn-primary ar">🚀 سجّل عيادتك مجاناً</a>
+    <a href="#register" class="btn-primary fr">🚀 Inscrivez votre clinique gratuitement</a>
+    <a href="#modules" class="btn-outline ar">تعرّف على الوحدات</a>
+    <a href="#modules" class="btn-outline fr">Découvrir les modules</a>
+  </div>
+  <div class="hero-stats">
+    <div class="stat">
+      <div class="stat-num">8</div>
+      <div class="stat-label ar">وحدات متكاملة</div>
+      <div class="stat-label fr">Modules intégrés</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num">58</div>
+      <div class="stat-label ar">ولاية مشمولة</div>
+      <div class="stat-label fr">Wilayas couvertes</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num">100%</div>
+      <div class="stat-label ar">مخصص للجزائر</div>
+      <div class="stat-label fr">Adapté à l'Algérie</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num">∞</div>
+      <div class="stat-label ar">أنواع العيادات</div>
+      <div class="stat-label fr">Types de cliniques</div>
+    </div>
+  </div>
+</section>
+
+<section id="how">
+  <div class="section-inner">
+    <div class="section-header">
+      <div class="section-tag ar">الخطوات</div>
+      <div class="section-tag fr">Étapes</div>
+      <h2 class="section-title ar">كيف يعمل النظام؟</h2>
+      <h2 class="section-title fr">Comment fonctionne le système ?</h2>
+      <p class="section-sub ar">من لحظة تسجيل المريض حتى المتابعة — كل خطوة مُتتبَّعة رقمياً</p>
+      <p class="section-sub fr">De l'inscription du patient jusqu'au suivi — chaque étape est suivie numériquement</p>
+    </div>
+    <div class="steps-grid">
+      <div class="step-card">
+        <div class="step-num">١</div>
+        <h3 class="ar">تسجيل المريض</h3><h3 class="fr">Inscription du patient</h3>
+        <p class="ar">إنشاء ملف شامل يحتوي على المعلومات الشخصية، التأمين، وجهة الاتصال الطارئة</p>
+        <p class="fr">Création d'un dossier complet avec informations personnelles, assurance et contact d'urgence</p>
+      </div>
+      <div class="step-card">
+        <div class="step-num">٢</div>
+        <h3 class="ar">حجز الموعد</h3><h3 class="fr">Prise de rendez-vous</h3>
+        <p class="ar">نظام تقويم ذكي يمنع التعارض ويُرسل تذكيرات تلقائية للمريض قبل 24 ساعة</p>
+        <p class="fr">Calendrier intelligent qui évite les conflits et envoie des rappels automatiques 24h avant</p>
+      </div>
+      <div class="step-card">
+        <div class="step-num">٣</div>
+        <h3 class="ar">الاستشارة الطبية</h3><h3 class="fr">Consultation médicale</h3>
+        <p class="ar">الطبيب يُسجّل الملاحظات، رموز التشخيص (ICD-10)، ويطلب التحاليل والوصفات</p>
+        <p class="fr">Le médecin enregistre les notes, codes diagnostiques (ICD-10), ordonnances et examens</p>
+      </div>
+      <div class="step-card">
+        <div class="step-num">٤</div>
+        <h3 class="ar">الدواء والعلاج</h3><h3 class="fr">Médicaments & traitement</h3>
+        <p class="ar">الصيدلي يستقبل الوصفة مباشرةً، يُصرف الدواء ويُحدَّث المخزون تلقائياً</p>
+        <p class="fr">Le pharmacien reçoit l'ordonnance directement, dispense et met à jour le stock automatiquement</p>
+      </div>
+      <div class="step-card">
+        <div class="step-num">٥</div>
+        <h3 class="ar">الفوترة والدفع</h3><h3 class="fr">Facturation & paiement</h3>
+        <p class="ar">فاتورة تلقائية من الخدمات المقدَّمة — نقداً، تأميناً، أو تحويلاً بنكياً</p>
+        <p class="fr">Facture automatique basée sur les services — espèces, assurance ou virement bancaire</p>
+      </div>
+      <div class="step-card">
+        <div class="step-num">٦</div>
+        <h3 class="ar">المتابعة والتقارير</h3><h3 class="fr">Suivi & rapports</h3>
+        <p class="ar">تقارير شهرية عن الإيرادات، أداء الأطباء، وإحصائيات المرضى</p>
+        <p class="fr">Rapports mensuels sur les revenus, performances des médecins et statistiques patients</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="modules">
+  <div class="section-inner">
+    <div class="section-header">
+      <div class="section-tag ar">الوحدات</div>
+      <div class="section-tag fr">Modules</div>
+      <h2 class="section-title ar">8 وحدات متكاملة — كل شيء مُضمَّن</h2>
+      <h2 class="section-title fr">8 modules intégrés — tout inclus</h2>
+      <p class="section-sub ar">جميع العيادات تحصل على الحزمة الكاملة بدون استثناء</p>
+      <p class="section-sub fr">Toutes les cliniques reçoivent le pack complet sans exception</p>
+    </div>
+    <div class="modules-grid">
+      <div class="module-card">
+        <div class="module-icon">📅</div>
+        <div class="module-badge ar">أساسي</div><div class="module-badge fr">Essentiel</div>
+        <h3 class="ar">إدارة المواعيد</h3><h3 class="fr">Gestion des RDV</h3>
+        <p class="ar">تقويم يومي/أسبوعي، قوائم انتظار، تتبع الغيابات، وتذكيرات آلية</p>
+        <p class="fr">Calendrier journalier/hebdomadaire, listes d'attente, suivi des absences et rappels automatiques</p>
+      </div>
+      <div class="module-card">
+        <div class="module-icon">👤</div>
+        <div class="module-badge ar">أساسي</div><div class="module-badge fr">Essentiel</div>
+        <h3 class="ar">تسجيل المرضى</h3><h3 class="fr">Inscription patients</h3>
+        <p class="ar">الاسم، تاريخ الميلاد، التأمين، جهة الطوارئ، ورقم المريض الفريد</p>
+        <p class="fr">Nom, date de naissance, assurance, contact d'urgence et numéro patient unique</p>
+      </div>
+      <div class="module-card">
+        <div class="module-icon">🗂️</div>
+        <div class="module-badge ar">أساسي</div><div class="module-badge fr">Essentiel</div>
+        <h3 class="ar">السجل الطبي الإلكتروني</h3><h3 class="fr">Dossier médical électronique</h3>
+        <p class="ar">ملاحظات الزيارة، التشخيصات، الحساسية، الأدوية، ونتائج التحاليل</p>
+        <p class="fr">Notes de visite, diagnostics, allergies, médicaments et résultats d'examens</p>
+      </div>
+      <div class="module-card">
+        <div class="module-icon">🧾</div>
+        <div class="module-badge ar">أساسي</div><div class="module-badge fr">Essentiel</div>
+        <h3 class="ar">الفوترة والمالية</h3><h3 class="fr">Facturation & finances</h3>
+        <p class="ar">فاتورة تلقائية، تتبع المدفوعات، مطالبات التأمين، والأرصدة المتبقية</p>
+        <p class="fr">Facturation auto, suivi des paiements, demandes d'assurance et soldes impayés</p>
+      </div>
+      <div class="module-card">
+        <div class="module-icon">💊</div>
+        <div class="module-badge ar">مُضمَّن</div><div class="module-badge fr">Inclus</div>
+        <h3 class="ar">الصيدلية والوصفات</h3><h3 class="fr">Pharmacie & ordonnances</h3>
+        <p class="ar">إنشاء الوصفات، فحص تفاعلات الأدوية، سجل الصرف، وإدارة المخزون</p>
+        <p class="fr">Création d'ordonnances, vérification interactions, journal de dispensation et gestion du stock</p>
+      </div>
+      <div class="module-card">
+        <div class="module-icon">🔬</div>
+        <div class="module-badge ar">مُضمَّن</div><div class="module-badge fr">Inclus</div>
+        <h3 class="ar">المختبر والتشخيص</h3><h3 class="fr">Laboratoire & diagnostic</h3>
+        <p class="ar">طلبات التحاليل، تتبع العينات، رفع النتائج، وتنبيهات القيم الحرجة</p>
+        <p class="fr">Demandes d'analyses, suivi d'échantillons, téléchargement de résultats et alertes critiques</p>
+      </div>
+      <div class="module-card">
+        <div class="module-icon">📦</div>
+        <div class="module-badge ar">مُضمَّن</div><div class="module-badge fr">Inclus</div>
+        <h3 class="ar">المخزون والتوريد</h3><h3 class="fr">Inventaire & fournitures</h3>
+        <p class="ar">تتبع المستلزمات الطبية، تنبيهات إعادة الطلب، تواريخ الانتهاء، وسجلات الموردين</p>
+        <p class="fr">Suivi des fournitures médicales, alertes de réapprovisionnement, dates d'expiration et fournisseurs</p>
+      </div>
+      <div class="module-card">
+        <div class="module-icon">📊</div>
+        <div class="module-badge ar">مُضمَّن</div><div class="module-badge fr">Inclus</div>
+        <h3 class="ar">التقارير والتحليلات</h3><h3 class="fr">Rapports & analyses</h3>
+        <p class="ar">إيرادات يومية، ملخصات شهرية، إحصائيات المرضى، وأداء الأطباء</p>
+        <p class="fr">Revenus journaliers, résumés mensuels, statistiques patients et performance des médecins</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="features">
+  <div class="section-inner">
+    <div class="features-grid">
+      <div class="features-left">
+        <div class="section-tag" style="background:rgba(34,160,94,0.15);border-color:#2a4a35;color:#6ee2a0;">
+          <span class="ar">لماذا ClinicSys DZ؟</span>
+          <span class="fr">Pourquoi ClinicSys DZ ?</span>
+        </div>
+        <h2 class="ar">نظام آمن، سريع، ومُصمَّم للجزائر</h2>
+        <h2 class="fr">Un système sécurisé, rapide et conçu pour l'Algérie</h2>
+        <p class="ar">يدعم اللغتين العربية والفرنسية، ومُهيَّأ للبيئة الصحية الجزائرية من أول يوم</p>
+        <p class="fr">Supporte l'arabe et le français, configuré pour l'environnement de santé algérien dès le premier jour</p>
+        <ul class="feature-list">
+          <li><span class="feat-check">✓</span><span class="ar">واجهة عربية وفرنسية كاملة</span><span class="fr">Interface complète en arabe et français</span></li>
+          <li><span class="feat-check">✓</span><span class="ar">تحكم في الوصول حسب الأدوار</span><span class="fr">Contrôle d'accès basé sur les rôles</span></li>
+          <li><span class="feat-check">✓</span><span class="ar">نسخ احتياطي تلقائي يومياً</span><span class="fr">Sauvegarde automatique quotidienne</span></li>
+          <li><span class="feat-check">✓</span><span class="ar">يدعم جميع ولايات الجزائر الـ58</span><span class="fr">Supporte les 58 wilayas d'Algérie</span></li>
+          <li><span class="feat-check">✓</span><span class="ar">يعمل على الحاسوب والهاتف</span><span class="fr">Fonctionne sur PC et mobile</span></li>
+          <li><span class="feat-check">✓</span><span class="ar">دعم فني متواصل</span><span class="fr">Support technique continu</span></li>
+        </ul>
+      </div>
+      <div class="features-right">
+        <h3 class="ar">🔐 الصلاحيات حسب الدور الوظيفي</h3>
+        <h3 class="fr">🔐 Permissions par rôle</h3>
+        <div class="role-row">
+          <span class="role-name">🛡️ <span class="ar">المدير</span><span class="fr">Admin</span></span>
+          <div class="role-perms">
+            <span class="perm g ar">كل الوحدات</span><span class="perm g fr">Tous modules</span>
+          </div>
+        </div>
+        <div class="role-row">
+          <span class="role-name">🩺 <span class="ar">الطبيب</span><span class="fr">Médecin</span></span>
+          <div class="role-perms">
+            <span class="perm g ar">ملفات + وصفات</span><span class="perm g fr">Dossiers + ordonnances</span>
+            <span class="perm r ar">لا فوترة</span><span class="perm r fr">Pas de facturation</span>
+          </div>
+        </div>
+        <div class="role-row">
+          <span class="role-name">👩‍⚕️ <span class="ar">الممرض/ة</span><span class="fr">Infirmier(e)</span></span>
+          <div class="role-perms">
+            <span class="perm g ar">علامات حيوية</span><span class="perm g fr">Signes vitaux</span>
+            <span class="perm r ar">قراءة فقط</span><span class="perm r fr">Lecture seule</span>
+          </div>
+        </div>
+        <div class="role-row">
+          <span class="role-name">🏢 <span class="ar">المستقبل</span><span class="fr">Réceptionniste</span></span>
+          <div class="role-perms">
+            <span class="perm g ar">مواعيد + تسجيل</span><span class="perm g fr">RDV + inscription</span>
+            <span class="perm r ar">لا سجلات طبية</span><span class="perm r fr">Pas de dossiers</span>
+          </div>
+        </div>
+        <div class="role-row">
+          <span class="role-name">💰 <span class="ar">أمين الصندوق</span><span class="fr">Caissier</span></span>
+          <div class="role-perms">
+            <span class="perm g ar">فوترة + دفع</span><span class="perm g fr">Facturation</span>
+            <span class="perm r ar">لا سجلات</span><span class="perm r fr">Pas de dossiers</span>
+          </div>
+        </div>
+        <div class="role-row">
+          <span class="role-name">💊 <span class="ar">الصيدلي</span><span class="fr">Pharmacien</span></span>
+          <div class="role-perms">
+            <span class="perm g ar">وصفات + مخزون</span><span class="perm g fr">Ordonnances + stock</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="register">
+  <div class="section-inner">
+    <div class="section-header" style="text-align:center;">
+      <div class="section-tag ar">التسجيل</div>
+      <div class="section-tag fr">Inscription</div>
+      <h2 class="section-title ar">سجّل عيادتك الآن</h2>
+      <h2 class="section-title fr">Inscrivez votre clinique maintenant</h2>
+      <p class="section-sub ar" style="margin:0 auto;">أدخل معلومات عيادتك وسيتواصل معك فريقنا لإعداد النظام خلال 24 ساعة</p>
+      <p class="section-sub fr" style="margin:0 auto;">Saisissez les informations de votre clinique et notre équipe vous contactera pour configurer le système dans les 24h</p>
+    </div>
+
+    <div id="form-wrapper" class="form-wrapper">
+      <div class="form-header">
+        <h2 class="ar">📋 استمارة التسجيل</h2>
+        <h2 class="fr">📋 Formulaire d'inscription</h2>
+        <p class="ar">جميع الحقول المُعلَّمة بـ * إلزامية</p>
+        <p class="fr">Tous les champs marqués * sont obligatoires</p>
+      </div>
+      <div class="form-body">
+        <form id="clinic-form" action="https://formspree.io/f/meedkzpw" method="POST">
+
+          <div class="form-section-title">
+            🏥 <span class="ar">معلومات العيادة</span><span class="fr">Informations de la clinique</span>
+          </div>
+          <div class="form-grid">
+            <div class="form-group">
+              <label for="clinic-name"><span class="ar">اسم العيادة</span><span class="fr">Nom de la clinique</span> <span class="req">*</span></label>
+              <input type="text" id="clinic-name" name="clinic_name" required placeholder="مثال: عيادة النور / Ex: Clinique Lumière">
+            </div>
+            <div class="form-group">
+              <label for="clinic-type"><span class="ar">نوع العيادة</span><span class="fr">Type de clinique</span> <span class="req">*</span></label>
+              <select id="clinic-type" name="clinic_type" required>
+                <option value="" disabled selected class="ar">اختر النوع...</option>
+                <option value="" disabled selected class="fr">Choisir le type...</option>
+                <option value="عامة / Générale">عامة / Générale</option>
+                <option value="أسنان / Dentaire">أسنان / Dentaire</option>
+                <option value="قلبية / Cardiologie">قلبية / Cardiologie</option>
+                <option value="عظام / Orthopédie">عظام / Orthopédie</option>
+                <option value="أطفال / Pédiatrie">أطفال / Pédiatrie</option>
+                <option value="نساء وتوليد / Gynécologie">نساء وتوليد / Gynécologie</option>
+                <option value="عيون / Ophtalmologie">عيون / Ophtalmologie</option>
+                <option value="جلدية / Dermatologie">جلدية / Dermatologie</option>
+                <option value="أنف وأذن / ORL">أنف وأذن / ORL</option>
+                <option value="عقلية / Psychiatrie">عقلية / Psychiatrie</option>
+                <option value="أشعة / Radiologie">أشعة / Radiologie</option>
+                <option value="تحاليل / Laboratoire">تحاليل / Laboratoire</option>
+                <option value="أخرى / Autre">أخرى / Autre</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="wilaya"><span class="ar">الولاية</span><span class="fr">Wilaya</span> <span class="req">*</span></label>
+              <select id="wilaya" name="wilaya" required onchange="autoSearchFromAddress()">
+                <option value="" disabled selected><span class="ar">اختر الولاية...</span><span class="fr">Choisir la wilaya...</span></option>
+                <option>أدرار (01)</option><option>الشلف (02)</option><option>الأغواط (03)</option>
+                <option>أم البواقي (04)</option><option>باتنة (05)</option><option>بجاية (06)</option>
+                <option>بسكرة (07)</option><option>بشار (08)</option><option>البليدة (09)</option>
+                <option>البويرة (10)</option><option>تمنراست (11)</option><option>تبسة (12)</option>
+                <option>تلمسان (13)</option><option>تيارت (14)</option><option>تيزي وزو (15)</option>
+                <option>الجزائر (16)</option><option>الجلفة (17)</option><option>جيجل (18)</option>
+                <option>سطيف (19)</option><option>سعيدة (20)</option><option>سكيكدة (21)</option>
+                <option>سيدي بلعباس (22)</option><option>عنابة (23)</option><option>قالمة (24)</option>
+                <option>قسنطينة (25)</option><option>المدية (26)</option><option>مستغانم (27)</option>
+                <option>المسيلة (28)</option><option>معسكر (29)</option><option>ورقلة (30)</option>
+                <option>وهران (31)</option><option>البيض (32)</option><option>إليزي (33)</option>
+                <option>برج بوعريريج (34)</option><option>بومرداس (35)</option><option>الطارف (36)</option>
+                <option>تندوف (37)</option><option>تيسمسيلت (38)</option><option>الوادي (39)</option>
+                <option>خنشلة (40)</option><option>سوق أهراس (41)</option><option>تيبازة (42)</option>
+                <option>ميلة (43)</option><option>عين الدفلى (44)</option><option>النعامة (45)</option>
+                <option>عين تيموشنت (46)</option><option>غرداية (47)</option><option>غليزان (48)</option>
+                <option>تيميمون (49)</option><option>برج باجي مختار (50)</option><option>أولاد جلال (51)</option>
+                <option>بني عباس (52)</option><option>عين صالح (53)</option><option>عين قزام (54)</option>
+                <option>تقرت (55)</option><option>جانت (56)</option><option>المغير (57)</option>
+                <option>المنيعة (58)</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="commune"><span class="ar">البلدية / الحي</span><span class="fr">Commune / Quartier</span> <span class="req">*</span></label>
+              <input type="text" id="commune" name="commune" required placeholder="مثال: وسط المدينة / Ex: Centre-ville">
+            </div>
+            <div class="form-group full">
+              <label for="address"><span class="ar">العنوان الكامل</span><span class="fr">Adresse complète</span> <span class="req">*</span></label>
+              <input type="text" id="address" name="address" required placeholder="مثال: 12 شارع الاستقلال، وهران / Ex: 12 rue de l'Indépendance, Oran" oninput="autoSearchFromAddress()">
+            </div>
+            <div class="form-group full">
+              <label for="gmaps-link">
+                📍 <span class="ar">رابط Google Maps للعيادة</span><span class="fr">Lien Google Maps de la clinique</span>
+                <span class="req">*</span>
+              </label>
+              <input type="url" id="gmaps-link" name="google_maps_link" required
+                placeholder="https://maps.google.com/... أو https://maps.app.goo.gl/...">
+              <p class="map-note ar">💡 افتح Google Maps، ابحث عن عيادتك أو حدد موقعها، ثم انسخ الرابط من شريط العنوان أو اضغط "مشاركة" ← "نسخ الرابط"</p>
+              <p class="map-note fr">💡 Ouvrez Google Maps, recherchez votre clinique, puis copiez le lien depuis la barre d'adresse ou appuyez sur "Partager" → "Copier le lien"</p>
+            </div>
+          </div>
+
+          <div class="form-section-title">
+            📞 <span class="ar">معلومات التواصل</span><span class="fr">Coordonnées</span>
+          </div>
+          <div class="form-grid">
+            <div class="form-group">
+              <label for="manager-name"><span class="ar">اسم المسؤول</span><span class="fr">Nom du responsable</span> <span class="req">*</span></label>
+              <input type="text" id="manager-name" name="manager_name" required placeholder="د. محمد / Dr. Mohamed">
+            </div>
+            <div class="form-group">
+              <label for="phone"><span class="ar">رقم الهاتف</span><span class="fr">Numéro de téléphone</span> <span class="req">*</span></label>
+              <input type="tel" id="phone" name="phone" required placeholder="05XXXXXXXX">
+            </div>
+            <div class="form-group">
+              <label for="email"><span class="ar">البريد الإلكتروني</span><span class="fr">Adresse e-mail</span> <span class="req">*</span></label>
+              <input type="email" id="email" name="email" required placeholder="clinique@exemple.com">
+            </div>
+            <div class="form-group">
+              <label for="whatsapp"><span class="ar">واتساب (اختياري)</span><span class="fr">WhatsApp (optionnel)</span></label>
+              <input type="tel" id="whatsapp" name="whatsapp" placeholder="05XXXXXXXX">
+            </div>
+          </div>
+
+          <div class="form-section-title">
+            👥 <span class="ar">معلومات الطاقم</span><span class="fr">Informations du personnel</span>
+          </div>
+          <div class="form-grid">
+            <div class="form-group">
+              <label for="num-doctors"><span class="ar">عدد الأطباء</span><span class="fr">Nombre de médecins</span> <span class="req">*</span></label>
+              <input type="number" id="num-doctors" name="num_doctors" required min="1" max="200" placeholder="مثال: 3">
+            </div>
+            <div class="form-group">
+              <label for="num-staff"><span class="ar">عدد الموظفين (ممرضون، مستقبلون...)</span><span class="fr">Nombre d'employés (infirmiers, réceptionnistes...)</span> <span class="req">*</span></label>
+              <input type="number" id="num-staff" name="num_staff" required min="0" max="500" placeholder="مثال: 5">
+            </div>
+            <div class="form-group">
+              <label for="work-hours"><span class="ar">ساعات العمل</span><span class="fr">Horaires de travail</span></label>
+              <input type="text" id="work-hours" name="work_hours" placeholder="مثال: 8:00 - 17:00 / Ex: 8h00 - 17h00">
+            </div>
+            <div class="form-group">
+              <label for="work-days"><span class="ar">أيام العمل</span><span class="fr">Jours de travail</span></label>
+              <select id="work-days" name="work_days">
+                <option value="السبت - الخميس">السبت — الخميس (6 أيام)</option>
+                <option value="السبت - الأربعاء">السبت — الأربعاء (5 أيام)</option>
+                <option value="يومياً">يومياً 7 أيام</option>
+                <option value="أيام محددة">أيام محددة</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-section-title">
+            ⚙️ <span class="ar">الوحدات المُضمَّنة — الكل مشمول</span><span class="fr">Modules inclus — tout compris</span>
+          </div>
+          <p style="font-size:13px;color:var(--muted);margin-bottom:12px;" class="ar">جميع الوحدات التالية مُفعَّلة تلقائياً لعيادتك — يمكنك الإشارة إلى الوحدات ذات الأولوية القصوى لك:</p>
+          <p style="font-size:13px;color:var(--muted);margin-bottom:12px;" class="fr">Tous les modules suivants sont activés automatiquement — vous pouvez indiquer ceux qui sont prioritaires pour vous :</p>
+          <div class="modules-select">
+            <label class="module-check"><input type="checkbox" name="priority_modules" value="مواعيد" checked> <span class="ar">📅 المواعيد</span><span class="fr">📅 Rendez-vous</span></label>
+            <label class="module-check"><input type="checkbox" name="priority_modules" value="تسجيل مرضى" checked> <span class="ar">👤 تسجيل المرضى</span><span class="fr">👤 Inscription patients</span></label>
+            <label class="module-check"><input type="checkbox" name="priority_modules" value="السجل الطبي" checked> <span class="ar">🗂️ السجل الطبي</span><span class="fr">🗂️ Dossier médical</span></label>
+            <label class="module-check"><input type="checkbox" name="priority_modules" value="الفوترة" checked> <span class="ar">🧾 الفوترة</span><span class="fr">🧾 Facturation</span></label>
+            <label class="module-check"><input type="checkbox" name="priority_modules" value="الصيدلية"> <span class="ar">💊 الصيدلية</span><span class="fr">💊 Pharmacie</span></label>
+            <label class="module-check"><input type="checkbox" name="priority_modules" value="المختبر"> <span class="ar">🔬 المختبر</span><span class="fr">🔬 Laboratoire</span></label>
+            <label class="module-check"><input type="checkbox" name="priority_modules" value="المخزون"> <span class="ar">📦 المخزون</span><span class="fr">📦 Inventaire</span></label>
+            <label class="module-check"><input type="checkbox" name="priority_modules" value="التقارير"> <span class="ar">📊 التقارير</span><span class="fr">📊 Rapports</span></label>
+          </div>
+
+          <div class="form-section-title" style="margin-top:28px;">
+            📝 <span class="ar">ملاحظات إضافية</span><span class="fr">Remarques supplémentaires</span>
+          </div>
+          <div class="form-group">
+            <label for="notes"><span class="ar">هل لديك متطلبات خاصة أو ملاحظات للفريق؟</span><span class="fr">Avez-vous des exigences particulières ou des remarques pour l'équipe ?</span></label>
+            <textarea id="notes" name="notes" placeholder="مثال: رابط Google Maps، احتياجات خاصة، أسئلة...
+Ex: Lien Google Maps, besoins spéciaux, questions..."></textarea>
+          </div>
+
+          <input type="hidden" name="language" id="form-lang" value="ar">
+          <input type="hidden" name="_subject" value="✅ طلب تسجيل عيادة جديدة — ClinicSys DZ">
+          <input type="hidden" name="_replyto" id="reply-to-email" value="">
+
+          <button type="submit" class="submit-btn ar">🚀 إرسال طلب التسجيل</button>
+          <button type="submit" class="submit-btn fr">🚀 Envoyer la demande d'inscription</button>
+          <p class="form-note ar">بعد الإرسال ستصلك رسالة تأكيد على بريدك الإلكتروني — سيتواصل معك فريقنا خلال 24 ساعة</p>
+          <p class="form-note fr">Après envoi, vous recevrez un e-mail de confirmation — notre équipe vous contactera dans les 24h</p>
+        </form>
+      </div>
+    </div>
+
+    <div id="success-msg">
+      <div class="success-icon">🎉</div>
+      <h2 class="ar">تم إرسال طلبك بنجاح!</h2>
+      <h2 class="fr">Votre demande a été envoyée avec succès !</h2>
+      <p class="ar">شكراً لتسجيل عيادتك في <strong>ClinicSys DZ</strong>.<br>ستصلك رسالة تأكيد على بريدك الإلكتروني.<br>سيتواصل معك فريقنا خلال <strong>24 ساعة</strong> لإعداد نظامك.</p>
+      <p class="fr">Merci d'avoir inscrit votre clinique sur <strong>ClinicSys DZ</strong>.<br>Vous recevrez un e-mail de confirmation.<br>Notre équipe vous contactera dans les <strong>24 heures</strong> pour configurer votre système.</p>
+      <a href="#" class="back-btn ar" onclick="location.reload()">تسجيل عيادة أخرى</a>
+      <a href="#" class="back-btn fr" onclick="location.reload()">Inscrire une autre clinique</a>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="section-inner">
+    <div class="contact-grid">
+      <div class="contact-info">
+        <div class="section-tag" style="background:rgba(34,160,94,0.15);border-color:#2a4a35;color:#6ee2a0;">
+          <span class="ar">تواصل معنا</span><span class="fr">Nous contacter</span>
+        </div>
+        <h2 class="ar">هل لديك سؤال؟<br>نحن هنا لمساعدتك</h2>
+        <h2 class="fr">Une question ?<br>Nous sommes là pour vous aider</h2>
+        <p class="ar">فريقنا متواجد لمساعدة عيادتك في الإعداد والتدريب وأي استفسار تقني</p>
+        <p class="fr">Notre équipe est disponible pour vous aider dans la configuration, la formation et toute question technique</p>
+        <div class="contact-items">
+          <div class="contact-item">
+            <div class="c-icon">📧</div>
+            <div>
+              <div style="font-size:12px;color:#5a7a65;margin-bottom:2px;" class="ar">البريد الإلكتروني</div>
+              <div style="font-size:12px;color:#5a7a65;margin-bottom:2px;" class="fr">E-mail</div>
+              <a href="mailto:at.noui@esi-sba.dz">at.noui@esi-sba.dz</a>
+            </div>
+          </div>
+          <div class="contact-item">
+            <div class="c-icon">📱</div>
+            <div>
+              <div style="font-size:12px;color:#5a7a65;margin-bottom:2px;" class="ar">رقم الهاتف / واتساب</div>
+              <div style="font-size:12px;color:#5a7a65;margin-bottom:2px;" class="fr">Téléphone / WhatsApp</div>
+              <a href="tel:+213553411196">0553 41 11 96</a>
+            </div>
+          </div>
+          <div class="contact-item">
+            <div class="c-icon">📍</div>
+            <div>
+              <div style="font-size:12px;color:#5a7a65;margin-bottom:2px;" class="ar">الموقع</div>
+              <div style="font-size:12px;color:#5a7a65;margin-bottom:2px;" class="fr">Localisation</div>
+              <span class="ar">الجزائر 🇩🇿 — خدمة وطنية شاملة</span>
+              <span class="fr">Algérie 🇩🇿 — Service national complet</span>
+            </div>
+          </div>
+          <div class="contact-item">
+            <div class="c-icon">⏰</div>
+            <div>
+              <div style="font-size:12px;color:#5a7a65;margin-bottom:2px;" class="ar">ساعات الدعم</div>
+              <div style="font-size:12px;color:#5a7a65;margin-bottom:2px;" class="fr">Heures de support</div>
+              <span class="ar">السبت — الخميس، 8:00 — 17:00</span>
+              <span class="fr">Samedi — Jeudi, 8h00 — 17h00</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="contact-map">
+        <iframe
+          src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d6407009.822745063!2d1.659760!3d28.033886!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x128fb2fabf5b2765%3A0x7e8a9a3cd16ac3e3!2sAlgeria!5e0!3m2!1sar!2sdz!4v1700000000000"
+          allowfullscreen loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade">
+        </iframe>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-logo">ClinicSys <span>DZ</span></div>
+  <p class="ar">© 2025 ClinicSys DZ — نظام إدارة العيادات الجزائرية. جميع الحقوق محفوظة.</p>
+  <p class="fr">© 2025 ClinicSys DZ — Système de gestion des cliniques algériennes. Tous droits réservés.</p>
+</footer>
+
+<script>
+  // ── Language toggle ──
+  function setLang(lang) {
+    document.body.className = lang === 'fr' ? 'lang-fr' : '';
+    document.documentElement.lang = lang;
+    document.documentElement.dir = lang === 'fr' ? 'ltr' : 'rtl';
+    document.getElementById('btn-ar').classList.toggle('active', lang === 'ar');
+    document.getElementById('btn-fr').classList.toggle('active', lang === 'fr');
+    document.getElementById('form-lang').value = lang;
+    const subj = lang === 'fr'
+      ? '✅ Demande d\'inscription clinique — ClinicSys DZ'
+      : '✅ طلب تسجيل عيادة جديدة — ClinicSys DZ';
+    document.querySelector('input[name="_subject"]').value = subj;
+  }
+
+  // ── Sync reply-to with email field ──
+  document.getElementById('email').addEventListener('input', function() {
+    document.getElementById('reply-to-email').value = this.value;
+  });
+
+  // ── Form submit → show success ──
+  document.getElementById('clinic-form').addEventListener('submit', async function(e) {
+    e.preventDefault();
+    const btn = this.querySelector('.submit-btn');
+    const isFr = document.body.classList.contains('lang-fr');
+    btn.textContent = isFr ? '⏳ Envoi en cours...' : '⏳ جارٍ الإرسال...';
+    btn.disabled = true;
+    try {
+      const data = new FormData(this);
+      const res = await fetch(this.action, {
+        method: 'POST',
+        body: data,
+        headers: { 'Accept': 'application/json' }
+      });
+      if (res.ok) {
+        document.getElementById('form-wrapper').style.display = 'none';
+        document.getElementById('success-msg').style.display = 'block';
+        window.scrollTo({ top: document.getElementById('register').offsetTop - 80, behavior: 'smooth' });
+      } else {
+        btn.textContent = isFr ? '🚀 Envoyer la demande d\'inscription' : '🚀 إرسال طلب التسجيل';
+        btn.disabled = false;
+        alert(isFr ? 'Une erreur s\'est produite. Veuillez réessayer.' : 'حدث خطأ. يرجى المحاولة مجدداً.');
+      }
+    } catch {
+      btn.textContent = '🚀 إرسال طلب التسجيل';
+      btn.disabled = false;
+    }
+  });
+</script>
+</body>
+</html>
